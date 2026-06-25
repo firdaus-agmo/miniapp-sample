@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test MiniApp</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Test MiniApp</h1>
+      <div class="subtitle">Consent Flow Demo</div>
+    </div>
+
+    <div id="statusLoading" class="card">
+      <div class="status-banner">
+        <div class="loading-spinner"></div>
+        <div class="message" id="loadingMsg">Initializing...</div>
+      </div>
+    </div>
+
+    <div id="statusError" class="card" style="display: none">
+      <div class="status-banner">
+        <div class="icon">⚠️</div>
+        <div class="message" id="errorMsg">Something went wrong</div>
+        <div class="error-box" id="errorDetail"></div>
+      </div>
+      <button id="retryBtn" onclick="startConsentFlow()">Retry</button>
+    </div>
+
+    <div id="userCard" class="card" style="display: none">
+      <div class="avatar" id="avatarEl">👤</div>
+      <h2 style="text-align: center" id="userName">—</h2>
+      <div id="userInfoRows"></div>
+    </div>
+
+    <div id="scopesCard" class="card" style="display: none">
+      <h2>Approved Scopes</h2>
+      <div class="scopes-list" id="scopesList"></div>
+    </div>
+
+    <div id="debugSection">
+      <button id="debugToggle" onclick="toggleDebug()">📋 Show Debug Log</button>
+      <button id="copyLogBtn" onclick="copyDebugLog()" style="display: none">📋 Copy Log</button>
+      <div id="debugLog"></div>
+    </div>
+
+    <script src="miniapp-script/mini-app-bridge.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
